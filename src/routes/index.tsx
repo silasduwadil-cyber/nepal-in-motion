@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+
+import { destinations } from "@/lib/destinations";
 import everest from "@/assets/everest.jpg.asset.json";
 import boudha from "@/assets/boudha.jpg.asset.json";
 import pokhara from "@/assets/pokhara.jpg.asset.json";
@@ -112,12 +114,22 @@ function Index() {
         </div>
       </section>
 
-      <div className="overflow-hidden border-y border-border py-6">
+      <div className="marquee overflow-hidden border-y border-border py-6">
         <div className="flex w-max animate-marquee gap-16 font-display text-4xl italic text-muted-foreground">
           {[0, 1].map((k) => (
             <div key={k} className="flex gap-16" aria-hidden={k === 1}>
-              {["Sagarmatha", "Annapurna", "Lumbini", "Mustang", "Rara", "Langtang", "Manaslu", "Bandipur", "Janakpur", "Kanchenjunga"].map((w) => (
-                <span key={w} className="flex items-center gap-16">{w}<span className="text-primary">✦</span></span>
+              {destinations.map((d) => (
+                <span key={d.slug} className="flex items-center gap-16">
+                  <Link
+                    to="/places/$slug"
+                    params={{ slug: d.slug }}
+                    tabIndex={k === 1 ? -1 : undefined}
+                    className="underline-offset-8 transition-colors duration-300 hover:text-foreground hover:underline focus-visible:text-foreground focus-visible:underline focus-visible:outline-none"
+                  >
+                    {d.name}
+                  </Link>
+                  <span className="text-primary">✦</span>
+                </span>
               ))}
             </div>
           ))}

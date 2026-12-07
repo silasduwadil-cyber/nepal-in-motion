@@ -124,6 +124,9 @@ html.lenis, html.lenis body { height: auto; }
 }
 @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 @utility animate-marquee { animation: marquee 40s linear infinite; }
+/* Pause the drifting strip while a visitor points at it or tabs into it, so a name is easy to hit. */
+.marquee:hover .animate-marquee,
+.marquee:focus-within .animate-marquee { animation-play-state: paused; }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 110%, 0); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: rise 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @media (prefers-reduced-motion: reduce) {
