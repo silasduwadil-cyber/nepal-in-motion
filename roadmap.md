@@ -1,7 +1,12 @@
 # Roadmap
 
-- [x] Make the moving places strip clickable — each name opens its own page
-- [x] Generate two more photos per place (culture + landscape) — 20 photos
-- [x] Rewrite place content with culture, festivals, food, craft and specificity
-- [x] Rebuild the place page layout: hero, story, culture, gallery, festivals, table, practical info, next/previous
-- [x] Verify every page in the browser and check build errors
+- [x] Place pages for the moving strip (10 places)
+- [x] Add Kathmandu, Pokhara and Chitwan pages with new photos
+- [x] Favourites, bucket list and live weather on place pages
+- [ ] Shared menu on every page (Places, Trek, Seasons, Travel)
+- [ ] Trek pages, seasons page (data written in src/lib/treks.ts, src/lib/nepal.ts)
+- [ ] Destination explorer with search, filters, sorting and comparison
+- [ ] Interactive map (data in src/lib/geo.ts; leaflet installed)
+- [ ] Travel planner page (logic in src/lib/planner.ts) + tests
+- [ ] Home sections: stats, hidden gems, culture, food, gallery lightbox
+- [ ] AI assistant, newsletter (needs Lovable Cloud)
