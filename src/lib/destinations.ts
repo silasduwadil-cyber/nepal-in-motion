@@ -1,3 +1,11 @@
+import pokharaHero from "@/assets/pokhara.jpg.asset.json";
+import chitwanHero from "@/assets/chitwan.jpg.asset.json";
+import boudha from "@/assets/boudha.jpg.asset.json";
+import bhaktapur from "@/assets/bhaktapur.jpg.asset.json";
+import pokharaCulture from "@/assets/pokhara-culture.jpg.asset.json";
+import chitwanCulture from "@/assets/chitwan-culture.jpg.asset.json";
+import chitwanDetail from "@/assets/chitwan-detail.jpg.asset.json";
+import kathmanduDetail from "@/assets/kathmandu-detail.jpg.asset.json";
 import everest from "@/assets/everest.jpg.asset.json";
 import annapurna from "@/assets/annapurna.jpg.asset.json";
 import lumbini from "@/assets/lumbini.jpg.asset.json";
@@ -522,6 +530,120 @@ export const destinations: Destination[] = [
     gallery: [
       { img: kanchenjungaCulture.url, alt: "A Kirati family in a timber house in Ghunsa village with barley drying on the roof", caption: "Barley drying on a timber roof at Ghunsa." },
       { img: kanchenjungaDetail.url, alt: "The Yalung Glacier below Kanchenjunga in cold morning light", caption: "The Yalung Glacier, seen from the western side of the circuit." },
+    ],
+  },
+  {
+    slug: "kathmandu",
+    name: "Kathmandu",
+    tag: "Valley of temples",
+    region: "Kathmandu Valley, Bagmati",
+    height: "1,400 m on the valley floor",
+    season: "Oct – Apr",
+    language: "Nepal Bhasa (Newari) and Nepali",
+    img: boudha.url,
+    alt: "Pilgrims circling the white dome of Boudhanath stupa at dusk",
+    lede: "Three royal cities share one bowl-shaped valley, and seven of its monument zones together form a single UNESCO World Heritage Site.",
+    story: [
+      "Kathmandu, Patan and Bhaktapur were once rival Malla kingdoms, each with its own Durbar Square of palaces, pagodas and stepped temples. The Newar craftsmen who built them are still here, carving windows and casting bronze in the lanes behind.",
+      "At Boudhanath the great stupa's eyes look out over Tibetan monasteries; at Pashupatinath, on the Bagmati, cremations burn on the ghats beside one of Hinduism's holiest shrines of Shiva. Swayambhunath watches over it all from its hill of monkeys.",
+    ],
+    culture: [
+      { title: "Newar guthis", body: "Community trusts called guthis have for centuries maintained temples, run festivals and organised the rituals of each neighbourhood." },
+      { title: "The Kumari", body: "A young girl from the Shakya clan is worshipped as the living goddess Kumari, and lives in the Kumari Ghar on Kathmandu Durbar Square." },
+      { title: "Bahals and courtyards", body: "Old Buddhist monastery courtyards, bahals, sit hidden behind street fronts, each with its own shrine, water spout and resting platform." },
+    ],
+    festivals: [
+      { name: "Indra Jatra", when: "Aug – Sep", what: "The Kumari is pulled through the old city in a chariot and masked Lakhe dancers roam the streets." },
+      { name: "Dashain", when: "Sep – Oct", what: "Nepal's longest festival: tika and jamara blessings from elders, kites and bamboo swings." },
+      { name: "Bisket Jatra", when: "April, Bhaktapur", what: "Nepali New Year in Bhaktapur, with a tug-of-war over a towering temple chariot." },
+    ],
+    tastes: ["Newari samay baji — beaten rice feast", "Yomari — sweet rice dumplings", "Bara — lentil patties", "Juju dhau — Bhaktapur's 'king of curds'"],
+    highlights: [
+      "Kathmandu, Patan and Bhaktapur Durbar Squares",
+      "Boudhanath and Swayambhunath stupas",
+      "Pashupatinath on the banks of the Bagmati",
+      "Changu Narayan, the valley's oldest temple",
+    ],
+    gettingThere: "Tribhuvan International Airport sits in the valley; most international visitors arrive here.",
+    gallery: [
+      { img: bhaktapur.url, alt: "Five-tiered Nyatapola pagoda in Bhaktapur's Taumadhi Square", caption: "Bhaktapur, the best preserved of the valley's three royal cities." },
+      { img: kathmanduDetail.url, alt: "Pagoda temples of Kathmandu Durbar Square at dusk", caption: "Durbar Square at dusk, when the lamps are lit." },
+    ],
+  },
+  {
+    slug: "pokhara",
+    name: "Pokhara",
+    tag: "Lakes and peaks",
+    region: "Kaski, Gandaki",
+    height: "about 820 m, beneath 8,000 m peaks",
+    season: "Oct – Nov · Mar – Apr",
+    language: "Nepali, Gurung and Magar",
+    img: pokharaHero.url,
+    alt: "Phewa Lake mirroring Machapuchare at dawn",
+    lede: "Few places on Earth rise so steeply: from Pokhara's lakes the Annapurna range climbs to over 8,000 metres within about thirty kilometres.",
+    story: [
+      "Phewa Lake is the city's heart. Boats are rowed to Tal Barahi, a small pagoda to the goddess Durga on an island, and at dawn the fishtail summit of Machapuchare hangs upside down in the water.",
+      "Pokhara is the start and end of many treks into the Annapurna region, and its hills — Sarangkot, the World Peace Pagoda ridge, Australian Camp — are where travellers come for sunrise over the range and paragliding thermals.",
+    ],
+    culture: [
+      { title: "Gurung heritage", body: "The hills around Pokhara are Gurung country, known for the Gurkha soldiers they have sent abroad and the Gurung Museum's record of their traditions." },
+      { title: "Tibetan settlements", body: "Tashi Palkhel and Tashiling, settled by Tibetan refugees from 1959, keep monasteries and carpet-weaving workshops." },
+      { title: "Lakeside life", body: "Fishing families of the Jalari community still cast nets on Phewa and the quieter Begnas and Rupa lakes." },
+    ],
+    festivals: [
+      { name: "Tihar", when: "Oct – Nov", what: "Festival of lights: crows, dogs and cows are honoured, and the lakeside glows with oil lamps." },
+      { name: "Pokhara Street Festival", when: "Late December", what: "Lakeside fills with food stalls and music to welcome the new year." },
+      { name: "Tamu Lhosar", when: "30 December", what: "Gurung New Year, celebrated in traditional dress with dances." },
+    ],
+    tastes: ["Fresh lake fish, fried with chilli", "Thakali dal bhat", "Gurung-style pork sekuwa", "Tibetan tingmo bread"],
+    highlights: [
+      "Sunrise over the Annapurnas from Sarangkot",
+      "Rowing to Tal Barahi temple on Phewa Lake",
+      "The World Peace Pagoda above the lake",
+      "The International Mountain Museum",
+    ],
+    gettingThere: "About 25 minutes by air from Kathmandu, or 6–8 hours by tourist bus on the Prithvi Highway.",
+    gallery: [
+      { img: pokharaCulture.url, alt: "Paragliders above Phewa Lake with Machapuchare behind", caption: "Paragliders ride the morning thermals off Sarangkot." },
+      { img: annapurna.url, alt: "Trekkers among rhododendrons in the Annapurna foothills", caption: "The Annapurna trails begin a short drive from the lake." },
+    ],
+  },
+  {
+    slug: "chitwan",
+    name: "Chitwan",
+    tag: "Wild Terai",
+    region: "Chitwan National Park, Bagmati",
+    height: "about 150 m on the plains",
+    season: "Oct – Mar",
+    language: "Tharu and Nepali",
+    img: chitwanHero.url,
+    alt: "Morning mist over the grasslands of Chitwan",
+    lede: "Nepal's first national park, founded in 1973 and a UNESCO World Heritage Site, is home to the greater one-horned rhinoceros and the Bengal tiger.",
+    story: [
+      "In the lowland Terai, sal forest and tall elephant grass line the Rapti and Narayani rivers. Dawn canoe trips drift past mugger crocodiles and kingfishers, and walks with licensed naturalist guides look for rhino tracks in the mud.",
+      "Conservation here is a modern success story: the rhino population, close to collapse in the 1960s, has recovered to several hundred animals according to the park's national counts.",
+    ],
+    culture: [
+      { title: "The Tharu", body: "The indigenous Tharu people have lived in the Terai for centuries, and are among the few long known to resist malaria in these forests." },
+      { title: "Painted houses", body: "Traditional Tharu homes are built of mud and grass, their walls painted with geometric patterns and animals." },
+      { title: "Stick dance", body: "The Tharu stick dance, once performed to scare away wild animals, is now performed in community houses in Sauraha." },
+    ],
+    festivals: [
+      { name: "Maghi", when: "Mid-January", what: "Tharu New Year: feasts, dances and visits to elders." },
+      { name: "Chitwan Elephant Festival", when: "December", what: "A festival around elephants and conservation at Sauraha (held in some years; check dates)." },
+      { name: "Chhath", when: "Oct – Nov", what: "Offerings to the setting and rising sun along the Narayani." },
+    ],
+    tastes: ["Ghonghi — river snails", "Dhikri — steamed rice-flour rolls", "Fish curry from the Narayani", "Bagiya — Tharu rice dumplings"],
+    highlights: [
+      "Jungle walks and jeep drives with licensed guides",
+      "Dawn canoe trips on the Rapti river",
+      "The gharial breeding centre at Kasara",
+      "Tharu cultural shows and village walks in Sauraha",
+    ],
+    gettingThere: "Fly to Bharatpur (20 minutes from Kathmandu) or drive about 5–6 hours to Sauraha.",
+    gallery: [
+      { img: chitwanCulture.url, alt: "Tharu villagers performing the stick dance in a village courtyard", caption: "The Tharu stick dance at golden hour." },
+      { img: chitwanDetail.url, alt: "A dugout canoe on the misty Rapti river at dawn", caption: "Dugout canoes drift down the Rapti at first light." },
     ],
   },
 ];

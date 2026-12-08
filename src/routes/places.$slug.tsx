@@ -1,7 +1,9 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { destinations, getDestination, type Destination } from "@/lib/destinations";
+import { SaveButtons } from "@/components/SaveButtons";
+import { WeatherNow } from "@/components/WeatherNow";
 
 export const Route = createFileRoute("/places/$slug")({
   head: ({ params }) => {
@@ -63,17 +65,6 @@ function useReveal() {
   }, []);
 }
 
-function useScrolled(offset = 80) {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > offset);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [offset]);
-  return scrolled;
-}
-
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <p className="text-xs uppercase tracking-[0.4em] text-secondary">{children}</p>;
 }
@@ -99,22 +90,8 @@ function PlacePage() {
     ["Languages", place.language],
   ];
 
-  const scrolled = useScrolled();
-
   return (
     <div className="bg-background text-foreground">
-      <header
-        className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 transition-[background-color,backdrop-filter,mix-blend-mode] duration-500 md:px-12 ${
-          scrolled ? "bg-background/85 backdrop-blur-sm" : "mix-blend-difference"
-        }`}
-      >
-        <Link to="/" className="font-display text-2xl tracking-[0.3em]">
-          NEPAL
-        </Link>
-        <Link to="/" className="text-xs uppercase tracking-[0.25em]">
-          All places
-        </Link>
-      </header>
 
       <section className="relative h-[100svh] min-h-[640px]">
         <div className="absolute inset-0 overflow-hidden">
@@ -149,6 +126,8 @@ function PlacePage() {
                 <dd className="mt-3 font-display text-2xl font-light leading-snug">{v}</dd>
               </div>
             ))}
+            <SaveButtons slug={place.slug} />
+            <WeatherNow slug={place.slug} />
           </dl>
           <div className="reveal space-y-8">
             <p className="font-display text-[clamp(1.6rem,3vw,2.6rem)] font-light leading-tight">{place.story[0]}</p>
