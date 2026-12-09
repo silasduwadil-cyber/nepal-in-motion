@@ -17,7 +17,9 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Nepal: mountains, temples and the people in between" },
       { property: "og:description", content: "Journey through the Himalaya, living temples, lakes and jungles of Nepal." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: everest.url },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: everest.url },
     ],
   }),
   component: Index,
@@ -89,7 +91,7 @@ function Index() {
   useSmooth();
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <div ref={ref} className="bg-background text-foreground">
+    <div ref={ref} className="bg-ambient text-foreground">
 
       <section id="top" className="relative h-[100svh] min-h-[640px]">
         <Parallax src={everest.url} alt="Everest and Ama Dablam at sunrise above the clouds" speed={0.25} eager />
@@ -195,7 +197,7 @@ function Index() {
         <p className="mt-8 text-xs text-muted-foreground">The monsoon doesn't read calendars. Check the forecast and trail reports before you set off.</p>
       </section>
 
-      <section id="travel" className="bg-card px-6 py-32 md:px-12 md:py-40">
+      <section id="travel" className="bg-card/45 px-6 py-32 backdrop-blur-sm md:px-12 md:py-40">
         <div className="grid gap-16 md:grid-cols-2">
           <h2 className="reveal font-display text-5xl font-light leading-tight md:text-7xl">A few <em className="text-secondary">house rules</em></h2>
           <ul className="reveal space-y-6 text-muted-foreground">

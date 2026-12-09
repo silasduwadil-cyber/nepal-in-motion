@@ -6,6 +6,7 @@
 - [x] Shared menu on every page (Places, Trek, Seasons, Travel)
 - [x] Trek pages, seasons page (data written in src/lib/treks.ts, src/lib/nepal.ts)
 - [x] Destination explorer with search, filters, sorting
+- [x] Transparent glass navigation and sticky explorer search; place-page scroll cue and softer surfaces
 - [ ] Side-by-side comparison
 - [ ] Interactive map (data in src/lib/geo.ts; leaflet installed)
 - [ ] Travel planner page (logic in src/lib/planner.ts) + tests

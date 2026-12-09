@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Search } from "lucide-react";
 import { z } from "zod";
 import { destinations } from "@/lib/destinations";
 import { placeMeta, type Category } from "@/lib/geo";
@@ -17,6 +18,8 @@ export const Route = createFileRoute("/explore")({
       { name: "description", content: "Search and filter Nepal's mountains, lakes, heritage towns and jungles." },
       { property: "og:title", content: "Explore places — Nepal" },
       { property: "og:description", content: "Find your place in Nepal." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ExplorePage,
@@ -44,32 +47,33 @@ function ExplorePage() {
     });
 
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] transition-colors ${active ? "border-secondary bg-secondary text-secondary-foreground" : "border-border text-muted-foreground hover:text-foreground"}`;
+    `shrink-0 rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] backdrop-blur-sm transition-colors ${active ? "border-secondary bg-secondary text-secondary-foreground" : "border-border bg-background/20 text-muted-foreground hover:bg-background/35 hover:text-foreground"}`;
 
   return (
-    <main className="bg-background px-6 pb-32 pt-36 text-foreground md:px-12">
+    <main className="min-h-screen bg-ambient px-6 pb-32 pt-36 text-foreground md:px-12">
       <p className="text-xs uppercase tracking-[0.4em] text-secondary">Explorer</p>
       <h1 className="mt-6 font-display text-[clamp(3rem,9vw,8rem)] font-light leading-[0.9]">
         Find your <em className="text-secondary">place</em>
       </h1>
 
-      <div className="mt-14 grid gap-6 border-y border-border py-8">
+      <section aria-label="Search and filter places" className="sticky top-24 z-30 mt-14 grid gap-5 rounded-xl border border-border/70 bg-background/55 p-5 shadow-xl shadow-background/10 backdrop-blur-xl md:top-28 md:p-6">
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-          <label className="block">
+          <label className="relative block">
             <span className="sr-only">Search places</span>
+            <Search aria-hidden="true" className="pointer-events-none absolute left-0 top-1/2 size-5 -translate-y-1/2 text-secondary" />
             <input
               value={q}
               onChange={(e) => navigate({ to: ".", search: (p) => ({ ...p, q: e.target.value || undefined }), replace: true })}
-              placeholder="Search — try trekking, lake, temple…"
-              className="w-full border-b border-input bg-transparent py-3 font-display text-2xl font-light outline-hidden placeholder:text-muted-foreground focus:border-secondary"
+              placeholder="Search trekking, lakes, temples…"
+              className="w-full border-b border-input bg-transparent py-3 pl-8 font-display text-2xl font-light outline-hidden placeholder:text-muted-foreground focus:border-secondary"
             />
           </label>
-          <label className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          <label className="flex items-center justify-between gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground sm:justify-start">
             Sort
             <select
               value={sort}
               onChange={(e) => navigate({ to: ".", search: (p) => ({ ...p, sort: e.target.value === "name" ? undefined : e.target.value }) })}
-              className="rounded-sm border border-input bg-card px-3 py-2 text-foreground"
+              className="rounded-full border border-input bg-background/35 px-4 py-2 text-foreground backdrop-blur-md"
             >
               <option value="name">A – Z</option>
               <option value="altitude">Highest first</option>
@@ -77,7 +81,7 @@ function ExplorePage() {
             </select>
           </label>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex gap-3 overflow-x-auto pb-1">
           <button type="button" className={chip(!category)} onClick={() => navigate({ to: ".", search: (p) => ({ ...p, category: undefined }) })}>All</button>
           {categories.map((c) => (
             <button key={c} type="button" className={chip(category === c)} aria-pressed={category === c} onClick={() => navigate({ to: ".", search: (p) => ({ ...p, category: c }) })}>
@@ -85,7 +89,7 @@ function ExplorePage() {
             </button>
           ))}
         </div>
-      </div>
+      </section>
 
       <p className="mt-8 text-sm text-muted-foreground">{list.length} {list.length === 1 ? "place" : "places"}</p>
       {list.length === 0 ? (

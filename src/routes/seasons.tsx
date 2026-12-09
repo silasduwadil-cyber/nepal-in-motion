@@ -9,6 +9,8 @@ export const Route = createFileRoute("/seasons")({
       { name: "description", content: "Nepal's four seasons: where to go, what to expect and which festivals fall in each." },
       { property: "og:title", content: "When to go — Nepal" },
       { property: "og:description", content: "Nepal through the year." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SeasonsPage,
@@ -16,7 +18,7 @@ export const Route = createFileRoute("/seasons")({
 
 function SeasonsPage() {
   return (
-    <main className="bg-background px-6 pb-32 pt-36 text-foreground md:px-12">
+    <main className="min-h-screen bg-ambient px-6 pb-32 pt-36 text-foreground md:px-12">
       <p className="text-xs uppercase tracking-[0.4em] text-secondary">Through the year</p>
       <h1 className="mt-6 font-display text-[clamp(3rem,9vw,8rem)] font-light leading-[0.9]">
         When to <em className="text-secondary">go</em>

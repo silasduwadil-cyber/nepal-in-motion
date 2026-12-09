@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { ArrowDown } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { destinations, getDestination, type Destination } from "@/lib/destinations";
@@ -17,7 +18,9 @@ export const Route = createFileRoute("/places/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
+        ...(place ? [{ property: "og:image", content: place.img }] : []),
         { name: "twitter:card", content: "summary_large_image" },
+        ...(place ? [{ name: "twitter:image", content: place.img }] : []),
       ],
     };
   },
@@ -91,7 +94,7 @@ function PlacePage() {
   ];
 
   return (
-    <div className="bg-background text-foreground">
+    <div className="min-h-screen bg-ambient text-foreground">
 
       <section className="relative h-[100svh] min-h-[640px]">
         <div className="absolute inset-0 overflow-hidden">
@@ -114,10 +117,16 @@ function PlacePage() {
           </div>
           <h1 className="font-display text-[clamp(3rem,11vw,11rem)] font-light leading-[0.88]">{place.name}</h1>
           <p className="mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{place.lede}</p>
+          <a
+            href="#place-story"
+            className="mt-8 inline-flex w-fit items-center gap-3 rounded-full border border-border/60 bg-background/20 px-5 py-3 text-xs uppercase tracking-[0.25em] backdrop-blur-md transition-colors hover:bg-background/35 hover:text-secondary"
+          >
+            Scroll to story <ArrowDown aria-hidden="true" className="size-4" />
+          </a>
         </div>
       </section>
 
-      <section className="px-6 py-24 md:px-12 md:py-40">
+      <section id="place-story" className="scroll-mt-28 px-6 py-24 md:px-12 md:py-40">
         <div className="grid gap-16 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-24">
           <dl className="reveal space-y-10 border-t border-border pt-8">
             {facts.map(([k, v]) => (
@@ -140,7 +149,7 @@ function PlacePage() {
         </div>
       </section>
 
-      <section className="bg-card px-6 py-24 md:px-12 md:py-40">
+      <section className="bg-card/45 px-6 py-24 backdrop-blur-sm md:px-12 md:py-40">
         <div className="grid gap-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-24">
           <div className="reveal md:sticky md:top-32 md:self-start">
             <div className="aspect-[4/5] overflow-hidden rounded-sm">
@@ -259,7 +268,7 @@ function PlacePage() {
         </div>
       </section>
 
-      <section className="bg-card px-6 py-24 md:px-12 md:py-32">
+      <section className="bg-card/45 px-6 py-24 backdrop-blur-sm md:px-12 md:py-32">
         <SectionLabel>Getting there</SectionLabel>
         <p className="mt-8 max-w-4xl font-display text-[clamp(1.8rem,3.4vw,3rem)] font-light leading-snug">
           {place.gettingThere}

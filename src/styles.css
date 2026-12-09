@@ -98,6 +98,10 @@
   --chart-1: oklch(0.56 0.2 25); --chart-2: oklch(0.8 0.13 80); --chart-3: oklch(0.6 0.1 230); --chart-4: oklch(0.7 0.1 150); --chart-5: oklch(0.7 0.15 50);
   --sidebar: oklch(0.2 0.022 260); --sidebar-foreground: oklch(0.96 0.015 85); --sidebar-primary: oklch(0.56 0.2 25); --sidebar-primary-foreground: oklch(0.98 0 0); --sidebar-accent: oklch(0.24 0.02 260); --sidebar-accent-foreground: oklch(0.96 0.015 85); --sidebar-border: oklch(0.96 0.015 85 / 14%); --sidebar-ring: oklch(0.8 0.13 80);
   --shade: linear-gradient(180deg, oklch(0.16 0.02 260 / 0.1) 0%, oklch(0.16 0.02 260 / 0.35) 55%, oklch(0.16 0.02 260) 100%);
+  --ambient:
+    radial-gradient(ellipse 70% 42% at 8% 0%, oklch(0.8 0.13 80 / 7%), transparent 72%),
+    radial-gradient(ellipse 55% 38% at 92% 38%, oklch(0.56 0.2 25 / 6%), transparent 74%),
+    var(--background);
 }
 
 @layer base {
@@ -111,12 +115,13 @@
   }
 }
 
-html { background: var(--background); }
+html { background: var(--background); scroll-behavior: smooth; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 @utility bg-shade { background: var(--shade); }
+@utility bg-ambient { background: var(--ambient); }
 @utility reveal {
   opacity: 0; transform: translate3d(0, 48px, 0);
   transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -130,6 +135,7 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 110%, 0); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: rise 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .animate-marquee, .animate-rise { animation: none; }
 }

@@ -8,6 +8,8 @@ export const Route = createFileRoute("/treks/")({
       { name: "description", content: "Nepal's great walks: Everest Base Camp, the Annapurna Circuit, Langtang, Manaslu and more." },
       { property: "og:title", content: "Treks — Nepal" },
       { property: "og:description", content: "Nepal's great walks, day by day." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: TreksPage,
@@ -15,7 +17,7 @@ export const Route = createFileRoute("/treks/")({
 
 function TreksPage() {
   return (
-    <main className="bg-background px-6 pb-32 pt-36 text-foreground md:px-12">
+    <main className="min-h-screen bg-ambient px-6 pb-32 pt-36 text-foreground md:px-12">
       <p className="text-xs uppercase tracking-[0.4em] text-secondary">On foot</p>
       <h1 className="mt-6 font-display text-[clamp(3rem,9vw,8rem)] font-light leading-[0.9]">
         The great <em className="text-secondary">walks</em>

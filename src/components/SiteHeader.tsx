@@ -15,12 +15,14 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        solid || open ? "border-b border-border bg-background/85 backdrop-blur-md" : "bg-linear-to-b from-background/70 to-transparent"
-      }`}
-    >
-      <div className="flex items-center justify-between px-6 py-4 md:px-12">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+      <div
+        className={`flex items-center justify-between rounded-full border px-5 py-3 transition-all duration-500 md:px-8 ${
+          solid || open
+            ? "border-border/70 bg-background/45 shadow-lg shadow-background/10 backdrop-blur-xl"
+            : "border-transparent bg-background/10 backdrop-blur-sm"
+        }`}
+      >
         <Link to="/" onClick={close} className="font-display text-2xl tracking-[0.3em] text-foreground">
           NEPAL
         </Link>
@@ -28,7 +30,7 @@ export function SiteHeader() {
           <div className="group relative">
             <Link to="/" hash="places" className="py-2 transition-colors hover:text-secondary">Places ▾</Link>
             <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-300 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="max-h-[70vh] overflow-auto rounded-sm border border-border bg-card py-2 shadow-lg">
+              <ul className="max-h-[70vh] overflow-auto rounded-lg border border-border/70 bg-popover/70 py-2 shadow-xl shadow-background/20 backdrop-blur-xl">
                 {destinations.map((d) => (
                   <li key={d.slug}>
                     <Link to="/places/$slug" params={{ slug: d.slug }} className="block px-5 py-2 normal-case tracking-normal text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" activeProps={{ className: "text-secondary" }}>
@@ -49,7 +51,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="max-h-[80vh] overflow-auto px-6 pb-8 md:hidden">
+        <nav aria-label="Mobile" className="mt-2 max-h-[80vh] overflow-auto rounded-2xl border border-border/70 bg-background/70 px-6 pb-8 shadow-xl shadow-background/20 backdrop-blur-xl md:hidden">
           <ul className="space-y-4 border-t border-border pt-6 font-display text-3xl font-light">
             <li><Link to="/explore" onClick={close}>Explore</Link></li>
             <li><Link to="/treks" onClick={close}>Treks</Link></li>

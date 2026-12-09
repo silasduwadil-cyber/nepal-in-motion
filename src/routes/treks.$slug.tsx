@@ -14,6 +14,10 @@ export const Route = createFileRoute("/treks/$slug")({
           { name: "description", content: loaderData.lede },
           { property: "og:title", content: `${loaderData.name} trek — Nepal` },
           { property: "og:description", content: loaderData.lede },
+          { property: "og:type", content: "article" },
+          { property: "og:image", content: loaderData.img },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:image", content: loaderData.img },
         ]
       : [{ title: "Trek not found — Nepal" }, { name: "robots", content: "noindex" }],
   }),
@@ -36,7 +40,7 @@ function TrekPage() {
     ["Starts at", t.start], ["Best season", t.season], ["Permits", t.permits],
   ];
   return (
-    <main className="bg-background text-foreground">
+    <main className="min-h-screen bg-ambient text-foreground">
       <section className="relative h-[85svh] min-h-[560px]">
         <img src={t.img} alt={t.alt} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-shade" />
