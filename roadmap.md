@@ -11,3 +11,4 @@
 - [ ] Travel planner page (logic in src/lib/planner.ts) + tests
 - [ ] Home sections: stats, hidden gems, culture, food, gallery lightbox
 - [ ] AI assistant, newsletter (needs Lovable Cloud)
+- [ ] Replace generated photos with the owner's real photographs (waiting on uploads)
