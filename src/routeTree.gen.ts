@@ -10,11 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as SeasonsRouteImport } from './routes/seasons'
 import { Route as PlacesSlugRouteImport } from './routes/places.$slug'
+import { Route as TreksIndexRouteImport } from './routes/treks.index'
+import { Route as TreksSlugRouteImport } from './routes/treks.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeasonsRoute = SeasonsRouteImport.update({
+  id: '/seasons',
+  path: '/seasons',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlacesSlugRoute = PlacesSlugRouteImport.update({
@@ -22,31 +36,66 @@ const PlacesSlugRoute = PlacesSlugRouteImport.update({
   path: '/places/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TreksIndexRoute = TreksIndexRouteImport.update({
+  id: '/treks/',
+  path: '/treks/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreksSlugRoute = TreksSlugRouteImport.update({
+  id: '/treks/$slug',
+  path: '/treks/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
+  '/seasons': typeof SeasonsRoute
   '/places/$slug': typeof PlacesSlugRoute
+  '/treks/$slug': typeof TreksSlugRoute
+  '/treks/': typeof TreksIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
+  '/seasons': typeof SeasonsRoute
   '/places/$slug': typeof PlacesSlugRoute
+  '/treks/$slug': typeof TreksSlugRoute
+  '/treks': typeof TreksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRoute
+  '/seasons': typeof SeasonsRoute
   '/places/$slug': typeof PlacesSlugRoute
+  '/treks/$slug': typeof TreksSlugRoute
+  '/treks/': typeof TreksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/places/$slug'
+  fullPaths:
+    '/' | '/explore' | '/seasons' | '/places/$slug' | '/treks/$slug' | '/treks/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/places/$slug'
-  id: '__root__' | '/' | '/places/$slug'
+  to:
+    '/' | '/explore' | '/seasons' | '/places/$slug' | '/treks/$slug' | '/treks'
+  id:
+    | '__root__'
+    | '/'
+    | '/explore'
+    | '/seasons'
+    | '/places/$slug'
+    | '/treks/$slug'
+    | '/treks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExploreRoute: typeof ExploreRoute
+  SeasonsRoute: typeof SeasonsRoute
   PlacesSlugRoute: typeof PlacesSlugRoute
+  TreksSlugRoute: typeof TreksSlugRoute
+  TreksIndexRoute: typeof TreksIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +107,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seasons': {
+      id: '/seasons'
+      path: '/seasons'
+      fullPath: '/seasons'
+      preLoaderRoute: typeof SeasonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/places/$slug': {
       id: '/places/$slug'
       path: '/places/$slug'
@@ -65,12 +128,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlacesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/treks/': {
+      id: '/treks/'
+      path: '/treks'
+      fullPath: '/treks/'
+      preLoaderRoute: typeof TreksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treks/$slug': {
+      id: '/treks/$slug'
+      path: '/treks/$slug'
+      fullPath: '/treks/$slug'
+      preLoaderRoute: typeof TreksSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExploreRoute: ExploreRoute,
+  SeasonsRoute: SeasonsRoute,
   PlacesSlugRoute: PlacesSlugRoute,
+  TreksSlugRoute: TreksSlugRoute,
+  TreksIndexRoute: TreksIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

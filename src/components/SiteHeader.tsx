@@ -2,12 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { destinations } from "@/lib/destinations";
 
-const sections = [
-  { hash: "places", label: "Places" },
-  { hash: "trek", label: "Trek" },
-  { hash: "seasons", label: "Seasons" },
-  { hash: "travel", label: "Travel well" },
-];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -45,9 +39,10 @@ export function SiteHeader() {
               </ul>
             </div>
           </div>
-          {sections.slice(1).map((s) => (
-            <Link key={s.hash} to="/" hash={s.hash} className="transition-colors hover:text-secondary">{s.label}</Link>
-          ))}
+          <Link to="/explore" className="transition-colors hover:text-secondary">Explore</Link>
+          <Link to="/treks" className="transition-colors hover:text-secondary">Treks</Link>
+          <Link to="/seasons" className="transition-colors hover:text-secondary">Seasons</Link>
+          <Link to="/" hash="travel" className="transition-colors hover:text-secondary">Travel well</Link>
         </nav>
         <button type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)} className="text-xs uppercase tracking-[0.25em] md:hidden">
           {open ? "Close" : "Menu"}
@@ -56,9 +51,10 @@ export function SiteHeader() {
       {open && (
         <nav aria-label="Mobile" className="max-h-[80vh] overflow-auto px-6 pb-8 md:hidden">
           <ul className="space-y-4 border-t border-border pt-6 font-display text-3xl font-light">
-            {sections.map((s) => (
-              <li key={s.hash}><Link to="/" hash={s.hash} onClick={close}>{s.label}</Link></li>
-            ))}
+            <li><Link to="/explore" onClick={close}>Explore</Link></li>
+            <li><Link to="/treks" onClick={close}>Treks</Link></li>
+            <li><Link to="/seasons" onClick={close}>Seasons</Link></li>
+            <li><Link to="/" hash="travel" onClick={close}>Travel well</Link></li>
           </ul>
           <p className="mt-8 text-xs uppercase tracking-[0.3em] text-secondary">All places</p>
           <ul className="mt-4 grid grid-cols-2 gap-3 text-sm text-muted-foreground">

@@ -36,3 +36,9 @@ describe("App routing", () => {
     expect(getDestination("nowhere")).toBeUndefined();
   });
 });
+
+describe("New sections", () => {
+  it.each(["/treks", "/treks/everest-base-camp", "/seasons", "/explore"])("matches %s", (path) => {
+    expect(makeRouter().matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+});
