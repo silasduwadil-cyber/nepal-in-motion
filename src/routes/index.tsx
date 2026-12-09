@@ -90,12 +90,6 @@ function Index() {
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div ref={ref} className="bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 mix-blend-difference md:px-12">
-        <a href="#top" className="font-display text-2xl tracking-[0.3em]">NEPAL</a>
-        <nav className="hidden gap-10 text-xs uppercase tracking-[0.25em] md:flex">
-          <a href="#places">Places</a><a href="#trek">Trek</a><a href="#seasons">Seasons</a><a href="#travel">Travel well</a>
-        </nav>
-      </header>
 
       <section id="top" className="relative h-[100svh] min-h-[640px]">
         <Parallax src={everest.url} alt="Everest and Ama Dablam at sunrise above the clouds" speed={0.25} eager />
