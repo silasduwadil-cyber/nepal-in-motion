@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nepal — Where the Earth Touches the Sky" },
+      { title: "Nepal: mountains, temples and the people in between" },
       { name: "description", content: "Discover the Himalaya, ancient temples, lakes and jungles of Nepal." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Nepal — Where the Earth Touches the Sky" },
+      { property: "og:title", content: "Nepal: mountains, temples and the people in between" },
       { property: "og:description", content: "Discover the Himalaya, ancient temples, lakes and jungles of Nepal." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

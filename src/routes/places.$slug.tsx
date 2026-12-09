@@ -167,7 +167,7 @@ function PlacePage() {
           <div className="reveal">
             <SectionLabel>The people</SectionLabel>
             <h2 className="mt-6 font-display text-5xl font-light leading-tight md:text-7xl">
-              How it is <em className="text-secondary">lived</em>
+              Who lives <em className="text-secondary">here</em>
             </h2>
             <ul className="mt-14 space-y-12">
               {place.culture.map((c, n) => (
@@ -216,7 +216,7 @@ function PlacePage() {
       <section className="border-y border-border px-6 py-24 md:px-12 md:py-32">
         <SectionLabel>Through the year</SectionLabel>
         <h2 className="reveal mt-6 font-display text-5xl font-light md:text-7xl">
-          Days the valley <em className="text-secondary">keeps</em>
+          Festivals <em className="text-secondary">worth the timing</em>
         </h2>
         <ul className="mt-16 border-t border-border">
           {place.festivals.map((f) => (
@@ -239,7 +239,7 @@ function PlacePage() {
             <ul className="mt-10 space-y-6">
               {place.tastes.map((t) => (
                 <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border pb-6">
-                  <span className="text-primary">✦</span>
+                  <span className="text-primary/70">·</span>
                   <span className="text-muted-foreground">{t}</span>
                 </li>
               ))}
@@ -250,7 +250,7 @@ function PlacePage() {
             <ul className="mt-10 space-y-6">
               {place.highlights.map((h) => (
                 <li key={h} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border pb-6">
-                  <span className="text-primary">✦</span>
+                  <span className="text-primary/70">·</span>
                   <span className="text-muted-foreground">{h}</span>
                 </li>
               ))}
@@ -265,7 +265,7 @@ function PlacePage() {
           {place.gettingThere}
         </p>
         <p className="mt-10 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-          Routes, seasons and access rules shift year to year — check current trail, permit and visa information on
+          Routes, seasons and access rules change. Check current trail, permit and visa information on
           official Nepal Tourism Board and Immigration sites before you travel.
         </p>
       </section>

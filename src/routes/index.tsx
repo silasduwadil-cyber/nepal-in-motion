@@ -12,9 +12,9 @@ import bhaktapur from "@/assets/bhaktapur.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nepal — Where the Earth Touches the Sky" },
+      { title: "Nepal: mountains, temples and the people in between" },
       { name: "description", content: "Journey through the Himalaya, Kathmandu's living temples, Pokhara's lakes and Chitwan's jungles." },
-      { property: "og:title", content: "Nepal — Where the Earth Touches the Sky" },
+      { property: "og:title", content: "Nepal: mountains, temples and the people in between" },
       { property: "og:description", content: "Journey through the Himalaya, living temples, lakes and jungles of Nepal." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 
 const places = [
   { n: "01", name: "Kathmandu Valley", tag: "Living heritage", img: boudha.url, text: "Seven UNESCO monument zones in one valley. Butter lamps flicker at Boudhanath as pilgrims circle clockwise at dusk." },
-  { n: "02", name: "Pokhara", tag: "Lakes & peaks", img: pokhara.url, text: "Glass-still Phewa Lake mirrors Machapuchare at dawn — the gentle gateway to the Annapurna range." },
+  { n: "02", name: "Pokhara", tag: "Lakes & peaks", img: pokhara.url, text: "On a calm morning Phewa Lake holds a reflection of Machapuchare. Most Annapurna treks start or end here." },
   { n: "03", name: "Chitwan", tag: "Wild Terai", img: chitwan.url, text: "Mist-soft grasslands home to the one-horned rhinoceros, hundreds of bird species and Tharu culture." },
   { n: "04", name: "Bhaktapur", tag: "City of devotees", img: bhaktapur.url, text: "Five-tiered pagodas, carved Newari windows and courtyards where potters still shape clay by hand." },
 ];
@@ -122,7 +122,7 @@ function Index() {
                   >
                     {d.name}
                   </Link>
-                  <span className="text-primary">✦</span>
+                  <span className="text-primary/70">·</span>
                 </span>
               ))}
             </div>
@@ -134,7 +134,7 @@ function Index() {
         <div className="reveal mx-auto max-w-5xl text-center">
           <p className="mb-8 text-xs uppercase tracking-[0.4em] text-secondary">Namaste</p>
           <p className="font-display text-[clamp(2rem,4.5vw,4rem)] font-light leading-tight">
-            A small country holding the <em className="text-secondary">highest mountains</em> on Earth, a hundred living cultures, and a welcome that begins with folded hands.
+            Eight of the ten <em className="text-secondary">highest mountains</em> on Earth, more than 120 ethnic groups, and tea offered before you've even sat down.
           </p>
         </div>
       </section>
@@ -142,7 +142,7 @@ function Index() {
       <section id="places" className="px-6 pb-32 md:px-12">
         <div className="mb-20 flex items-end justify-between gap-8 border-b border-border pb-8">
           <h2 className="font-display text-6xl font-light md:text-8xl">Places</h2>
-          <p className="max-w-xs text-sm text-muted-foreground">Four journeys into the heart of Nepal — temples, lakes, jungle and craft.</p>
+          <p className="max-w-xs text-sm text-muted-foreground">Four places we'd send a friend on a first trip.</p>
         </div>
         <div className="grid gap-x-12 gap-y-32 md:grid-cols-2">
           {places.map((p, i) => (
@@ -168,7 +168,7 @@ function Index() {
         <div className="absolute inset-0 bg-shade" />
         <div className="relative z-10 flex h-full items-end px-6 pb-24 md:px-12">
           <div className="reveal grid w-full gap-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <h2 className="font-display text-[clamp(3rem,8vw,8rem)] font-light leading-[0.9]">Walk the<br /><em className="text-secondary">Himalaya</em></h2>
+            <h2 className="font-display text-[clamp(3rem,8vw,8rem)] font-light leading-[0.9]">Pick a<br /><em className="text-secondary">trail</em></h2>
             <div className="grid grid-cols-2 gap-8 self-end text-sm">
               {[["Everest Base Camp", "12–14 days · 5,364 m"], ["Annapurna Base Camp", "7–11 days · 4,130 m"], ["Poon Hill", "4–5 days · 3,210 m"], ["Langtang Valley", "7–8 days · 4,984 m"]].map(([t, d]) => (
                 <div key={t} className="border-t border-border pt-4">
@@ -192,15 +192,15 @@ function Index() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-xs text-muted-foreground">Seasons shift year to year — check current forecasts and trail reports before you go.</p>
+        <p className="mt-8 text-xs text-muted-foreground">The monsoon doesn't read calendars. Check the forecast and trail reports before you set off.</p>
       </section>
 
       <section id="travel" className="bg-card px-6 py-32 md:px-12 md:py-40">
         <div className="grid gap-16 md:grid-cols-2">
-          <h2 className="reveal font-display text-5xl font-light leading-tight md:text-7xl">Travel <em className="text-secondary">gently</em>, return often.</h2>
+          <h2 className="reveal font-display text-5xl font-light leading-tight md:text-7xl">A few <em className="text-secondary">house rules</em></h2>
           <ul className="reveal space-y-6 text-muted-foreground">
-            {["Walk clockwise around stupas and remove shoes in temples.", "Ask before photographing people or ceremonies.", "Hire licensed local guides and porters, paid and equipped fairly.", "Carry out your waste and refuse single-use plastic.", "Ascend slowly, and carry insurance that covers evacuation.", "Check permits and visa rules on official Nepal Tourism Board and Immigration sites."].map((t) => (
-              <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border pb-6"><span className="text-primary">✦</span><span>{t}</span></li>
+            {["Walk clockwise around stupas and remove shoes in temples.", "Ask before photographing people or ceremonies.", "Hire licensed local guides and porters, paid and equipped fairly.", "Carry out your waste and refuse single-use plastic.", "Ascend slowly, and carry insurance that covers evacuation.", "Check permits and visa rules on official Nepal Tourism Board and Immigration sites."].map((t, i) => (
+              <li key={t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border pb-6"><span className="font-display text-primary">{String(i + 1).padStart(2, "0")}</span><span>{t}</span></li>
             ))}
           </ul>
         </div>
